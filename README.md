@@ -50,13 +50,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 
-//from json
+//from database
 
 Authorization.AddAuthorizationFromDatabase(builder);
 
 //or
 
-//from dbms
+//from json
 
 Authorization.AddAuthorizationFromJson(builder);
 
