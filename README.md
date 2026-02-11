@@ -1,2 +1,70 @@
 # Authorization
 A convenient infrastructure for quick configuration and implementation of authorization service in Asp. net core 8
+
+Require Microsoft.EntityFrameworkCore.SqlServer and Microsoft.EntityFrameworkCore.Tools
+We have added the script for creating and populating the three tables expected from the business logic. Alternatively, you can load the configuration from the appsettings.json configuration file by adding the following section:
+
+  "policy": {
+    "Administration Office": [
+      {
+        "ClaimType": "Administration Office",
+        "ClaimValue": ""
+      }
+    ],
+    "Customers Administration": [
+      {
+        "ClaimType": "Administration Office",
+        "ClaimValue": ""
+      },
+      {
+        "ClaimType": "Administrator",
+        "ClaimValue": "Customers"
+      }
+    ],
+    "Suppliers Administration": [
+      {
+        "ClaimType": "Administration Office",
+        "ClaimValue": ""
+      },
+      {
+        "ClaimType": "Administrator",
+        "ClaimValue": "Suppliers"
+      }
+    ]
+  }
+
+  Follow the instructions to add to the Program.cs file:
+
+using Microsoft.AspNetCore.Http.Features;
+using [Application Name].UserAuthorization;
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
+//from json
+Authorization.AddAuthorizationFromDatabase(builder);
+//or
+//from dbms
+Authorization.AddAuthorizationFromJson(builder);
+
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+app.Run();
+
