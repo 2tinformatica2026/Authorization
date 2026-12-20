@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 
-namespace [Application Name].UserAuthorization
+namespace Authorization.UserAuthorization
 {
-    public class Authorization
+    public class UserAuthorization
     {
         public static void AddAuthorizationFromDatabase(WebApplicationBuilder builder)
         {
@@ -40,6 +40,11 @@ namespace [Application Name].UserAuthorization
                 }
             }
         }
+
+        /// <summary>
+        /// Load policies and their claims from the json configuration file.
+        /// </summary>
+        /// <returns>void</returns>
         public static void AddAuthorizationFromJson(WebApplicationBuilder builder)
         {
             // carica le policy e relativi claims dal file di configurazione json
@@ -65,20 +70,20 @@ namespace [Application Name].UserAuthorization
                 }
             }
         }
-        public static bool HasPolicy(IAuthorizationService Provider,
-                                     ClaimsPrincipal claimsPrincipal,
-                                     string policy)
+
+        public static async Task<bool> HasPolicy(IAuthorizationService Provider,
+                                                 ClaimsPrincipal claimsPrincipal,
+                                                 string policy)
         {
-            var result = _HasPolicy(Provider, claimsPrincipal, policy);
-            if (result.Status != TaskStatus.Faulted) return Convert.ToBoolean(result.Result);
-            else return false;
-        }
-        private static async Task<bool> _HasPolicy(IAuthorizationService Provider,
-                                                   ClaimsPrincipal claimsPrincipal,
-                                                   string policy)
-        {
-            var result = await Provider.AuthorizeAsync(claimsPrincipal, policy);
-            return result.Succeeded;
+            try
+            {
+                var result = await Provider.AuthorizeAsync(claimsPrincipal, policy);
+                return result.Succeeded;
+            }
+            catch (InvalidOperationException)
+            {
+                return false;
+            }
         }
     }
 }
