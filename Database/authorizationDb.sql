@@ -42,14 +42,14 @@ GO
 ALTER TABLE [dbo].[Crs_Policies_Claims] CHECK CONSTRAINT [FK_Crs_Policies_Claims_Policies]
 GO
 
-insert into [dbo].[Policies] ([PolicyId],[PolicyName]) values (1,'Administration Office')
+insert into [dbo].[Policies] ([PolicyId],[PolicyName]) values (1,'Office Administration')
 GO
 insert into [dbo].[Policies] ([PolicyId],[PolicyName]) values (2,'Customers Administration')
 GO
 insert into [dbo].[Policies] ([PolicyId],[PolicyName]) values (3,'Suppliers Administration')
 GO
 
-insert into [dbo].[Claims] ([ClaimId],[ClaimType],[ClaimValue]) values (1,'Administration Office',null)
+insert into [dbo].[Claims] ([ClaimId],[ClaimType],[ClaimValue]) values (1,'Office Administration',null)
 GO
 insert into [dbo].[Claims] ([ClaimId],[ClaimType],[ClaimValue]) values (2,'Administrator','Customers')
 GO
