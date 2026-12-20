@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using Authorization.Database;
 
 namespace Authorization.UserAuthorization
 {
