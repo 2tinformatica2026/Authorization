@@ -6,35 +6,23 @@ namespace Authorization.Configuration
     {
         public enum Keys
         {
-            AmministratoreDelSistema,
-            DirettoreAmministrativo,
-            ResponsabileDegliAcquisti,
-            Commerciale,
-            DirettoreCommerciale,
-            SupervisoreCommesse,
+            Office_Administration,
+            Customers_Administrator,
+            Suppliers_Administrator,
         }
         public static Claim KeyToClaim(Keys key)
         {
             {
                 return key switch
                 {
-                    Keys.AmministratoreDelSistema =>
-                        new Claim("AmministratoreDelSistema", "1"),
+                    Keys.Office_Administration =>
+                        new Claim("Office Administration", "1"),
                     
                     Keys.DirettoreAmministrativo =>
-                        new Claim("DirettoreAmministrativo", "2"),
+                        new Claim("Customers Administrator", "2"),
 
                     Keys.ResponsabileDegliAcquisti =>
-                        new Claim("ResponsabileDegliAcquisti", "3"),
-
-                    Keys.Commerciale =>
-                        new Claim("Commerciale", "4"),
-
-                    Keys.DirettoreCommerciale =>
-                        new Claim("DirettoreCommerciale", "5"),
-
-                    Keys.SupervisoreCommesse =>
-                        new Claim("SupervisoreCommesse", "6"),
+                        new Claim("Suppliers Administrator", "3"),
 
                     _ => throw new ArgumentOutOfRangeException(nameof(key))
                 };
