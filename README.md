@@ -7,7 +7,7 @@ We have added the script for creating and populating the three tables expected f
   "policy":
   {
   
-    "Administration Office":    
+    "Office Administration":    
     [    
       {
         "ClaimType": "Administration Office",
