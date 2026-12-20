@@ -16,13 +16,13 @@ namespace Authorization.Configuration
                 return key switch
                 {
                     Keys.Office_Administration =>
-                        new Claim("Office Administration", "1"),
+                        new Claim("Office Administration", ""),
                     
                     Keys.DirettoreAmministrativo =>
-                        new Claim("Customers Administrator", "2"),
+                        new Claim("Administrator", "Customers"),
 
                     Keys.ResponsabileDegliAcquisti =>
-                        new Claim("Suppliers Administrator", "3"),
+                        new Claim("Administrator", "Suppliers"),
 
                     _ => throw new ArgumentOutOfRangeException(nameof(key))
                 };
