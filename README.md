@@ -10,13 +10,13 @@ We have added the script for creating and populating the three tables expected f
     "Office Administration":    
     [    
       {
-        "ClaimType": "Administration Office",
+        "ClaimType": "Office Administration",
         "ClaimValue": ""
       }
     ],
     "Customers Administration": [
       {
-        "ClaimType": "Administration Office",
+        "ClaimType": "Office Administration",
         "ClaimValue": ""
       },
       {
@@ -26,7 +26,7 @@ We have added the script for creating and populating the three tables expected f
     ],
     "Suppliers Administration": [
       {
-        "ClaimType": "Administration Office",
+        "ClaimType": "Office Administration",
         "ClaimValue": ""
       },
       {
