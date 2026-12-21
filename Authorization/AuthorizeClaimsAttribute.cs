@@ -6,7 +6,7 @@ using System.Security.Claims;
 
 namespace PQPO.UserAuthorization
 {
-    public class AuthorizeClaims : Attribute, IAuthorizationFilter
+    public class AuthorizeClaimsAttribute : Attribute, IAuthorizationFilter
     {
         public enum ComparisonType
         {
