@@ -16,11 +16,19 @@ We have added the script for creating and populating the three tables expected f
     ],
     "Customers Administration": [
       {
+        "ClaimType": "Office Administration",
+        "ClaimValue": ""
+      },      
+      {
         "ClaimType": "Administrator",
         "ClaimValue": "Customers"
       }
     ],
     "Suppliers Administration": [
+      {
+        "ClaimType": "Office Administration",
+        "ClaimValue": ""
+      },      
       {
         "ClaimType": "Administrator",
         "ClaimValue": "Suppliers"
@@ -28,7 +36,7 @@ We have added the script for creating and populating the three tables expected f
     ]
   }
 
-  Follow the instructions to add to the Program.cs file:
+Follow the instructions to add to the Program.cs file:
 
 using Microsoft.AspNetCore.Http.Features;
 
