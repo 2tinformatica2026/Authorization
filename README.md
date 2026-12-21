@@ -1,5 +1,5 @@
 # Authorization
-A convenient infrastructure for quick configuration and implementation of authorization service in Asp. net core 8
+A convenient infrastructure for implementing and configuring authorization architecture in Asp. net core 8.
 
 Require Microsoft.EntityFrameworkCore.SqlServer and Microsoft.EntityFrameworkCore.Tools
 We have added the script for creating and populating the three tables expected from the business logic. Alternatively, you can load the configuration from the appsettings.json configuration file by adding the following section:
@@ -32,7 +32,7 @@ We have added the script for creating and populating the three tables expected f
 
 using Microsoft.AspNetCore.Http.Features;
 
-using [Application Name].UserAuthorization;
+using Authorization.UserAuthorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,13 +44,13 @@ builder.Services.AddControllersWithViews();
 
 //from database
 
-Authorization.AddAuthorizationFromDatabase(builder);
+UserAuthorization.AddAuthorizationFromDatabase(builder);
 
 //or
 
 //from json
 
-Authorization.AddAuthorizationFromJson(builder);
+UserAuthorization.AddAuthorizationFromJson(builder);
 
 
 var app = builder.Build();
