@@ -83,6 +83,77 @@ app.MapControllerRoute(</br>
     name: "default",</br>
     pattern: "{controller=Home}/{action=Index}/{id?}");</br></br>
 
-app.Run();</br></br>
+app.Run();</br>
+
+### Program.cs file for Asp.Net Core 8 Web API
+</br>
+using Microsoft.OpenApi.Models;</br>
+using Authorization.UserAuthorization;</br>
+</br>
+var builder = WebApplication.CreateBuilder(args);</br></br>
+
+// Add services to the container.</br>
+builder.Services.AddControllers();</br>
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle</br>
+builder.Services.AddEndpointsApiExplorer();</br>
+builder.Services.AddSwaggerGen(opt =></br>
+{</br>
+    opt.SwaggerDoc("v1", new OpenApiInfo { Title = "MyAPI", Version = "v1" });</br>
+    opt.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme</br>
+    {</br>
+        In = ParameterLocation.Header,</br>
+        Description = "Please enter token",</br>
+        Name = "Authorization",</br>
+        Type = SecuritySchemeType.Http,</br>
+        BearerFormat = "JWT",</br>
+        Scheme = "bearer"</br>
+    });</br>
+    opt.AddSecurityRequirement(new OpenApiSecurityRequirement</br>
+    {</br>
+        {</br>
+            new OpenApiSecurityScheme</br>
+            {</br>
+                Reference = new OpenApiReference</br>
+                {</br>
+                    Type=ReferenceType.SecurityScheme,</br>
+                    Id="Bearer"</br>
+                }</br>
+            },</br>
+            new string[]{}</br>
+        }</br>
+    });</br>
+});</br>
+</br>
+builder.Configuration.AddJsonFile("system.json", optional: false, reloadOnChange: true);</br>
+// To register policies and claims from appsettings.json</br>
+UserAuthorization.AddAuthorizationFromJson(builder);</br>
+// Or</br>
+// To register policies and claims from database</br>
+UserAuthorization.AddAuthorizationFromDatabase(builder);</br></br>
+</br>
+var app = builder.Build();</br>
+</br>
+// Configure the HTTP request pipeline.</br>
+if (app.Environment.IsDevelopment())</br>
+{</br>
+    app.UseSwagger();</br>
+    app.UseSwaggerUI();</br>
+}</br>
+</br>
+app.UseHttpsRedirection();</br>
+</br>
+app.UseAuthorization();</br>
+</br>
+app.MapControllers();</br>
+</br>
+app.Run();
+
+
+
+
+
+
+
+
 
 
