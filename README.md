@@ -2,7 +2,12 @@
 A convenient infrastructure for implementing and configuring authorization architecture in Asp. net core 8.
 
 Require Microsoft.EntityFrameworkCore.SqlServer and Microsoft.EntityFrameworkCore.Tools
-We have added the script for creating and populating the three tables expected from the business logic. Alternatively, you can load the configuration from the appsettings.json configuration file by adding the following section:
+We have added the script for creating and populating the three tables expected from the business logic:
+</br>
+</br>
+<img width="640" height="111" alt="ER" src="https://github.com/user-attachments/assets/cbec3ca4-ad37-47c3-9735-b087bd57ee37" />
+</br>
+Alternatively, you can load the configuration from the appsettings.json configuration file by adding the following section:
 
   "policy":
   {
