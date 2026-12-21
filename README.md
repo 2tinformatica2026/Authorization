@@ -1,5 +1,5 @@
 # Authorization
-## A convenient infrastructure for implementing and configuring authorization architecture in Asp. net core 8.
+## A convenient architecture for implementing and configuring authorization infrastructure in Asp.Net Core 8 applicable to both Asp.Net Core 8 MVC and Asp.Net Core 8 Web API patterns.
 
 Require Microsoft.EntityFrameworkCore.SqlServer and Microsoft.EntityFrameworkCore.Tools
 We have added the script for creating and populating the three tables expected from the business logic:
@@ -40,6 +40,10 @@ Alternatively, you can load the configuration from the appsettings.json configur
       },
     ]
   }
+</br>
+
+
+
 
 Follow the instructions to add to the Program.cs file:
 
