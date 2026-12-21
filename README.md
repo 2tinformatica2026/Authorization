@@ -49,40 +49,40 @@ using Authorization.UserAuthorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// Add services to the container.</br>
+builder.Services.AddControllersWithViews();</br>
+</br>
+// Application Services Registration</br>
 
-// Application Services Registration
+// ip address white list service</br>
+BffSecurityOptions.ConfigureServices(builder);</br>
 
-// ip address white list service
-BffSecurityOptions.ConfigureServices(builder);
+// To register policies and claims from appsettings.json</br>
+UserAuthorization.AddAuthorizationFromJson(builder);</br>
+// Or</br>
+// To register policies and claims from database</br>
+UserAuthorization.AddAuthorizationFromDatabase(builder);</br></br>
 
-// To register policies and claims from appsettings.json
-UserAuthorization.AddAuthorizationFromJson(builder);
-// Or
-// To register policies and claims from database
-UserAuthorization.AddAuthorizationFromDatabase(builder);
+var app = builder.Build();</br></br>
 
-var app = builder.Build();
+// Configure the HTTP request pipeline.</br>
+if (!app.Environment.IsDevelopment())</br>
+{</br>
+    app.UseExceptionHandler("/Home/Error");</br>
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.</br>
+    app.UseHsts();</br>
+}</br></br>
 
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
-}
+app.UseHttpsRedirection();</br>
+app.UseStaticFiles();</br></br>
 
-app.UseHttpsRedirection();
-app.UseStaticFiles();
+app.UseRouting();</br>
+app.UseAuthorization();</br></br>
 
-app.UseRouting();
-app.UseAuthorization();
+app.MapControllerRoute(</br>
+    name: "default",</br>
+    pattern: "{controller=Home}/{action=Index}/{id?}");</br></br>
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
-
-app.Run();
+app.Run();</br></br>
 
 
