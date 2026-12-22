@@ -47,86 +47,89 @@ Alternatively, you can load the configuration from the appsettings.json configur
 </br>
 
 ### Program.cs file for Asp.Net Core 8 MVC projects
+```csharp
 using Microsoft.AspNetCore.Http.Features;
 using Authorization.Configuration;
 using Authorization.UserAuthorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.</br>
-builder.Services.AddControllersWithViews();</br>
-</br>
-// Application Services Registration</br>
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
+// Application Services Registration
 
 // ip address white list service</br>
-BffSecurityOptions.ConfigureServices(builder);</br>
+BffSecurityOptions.ConfigureServices(builder);
 
-// To register policies and claims from appsettings.json</br>
-UserAuthorization.AddAuthorizationFromJson(builder);</br>
-// Or</br>
-// To register policies and claims from database</br>
-UserAuthorization.AddAuthorizationFromDatabase(builder);</br></br>
+// To register policies and claims from appsettings.json
+UserAuthorization.AddAuthorizationFromJson(builder);
+// Or
+// To register policies and claims from database
+UserAuthorization.AddAuthorizationFromDatabase(builder);
 
-var app = builder.Build();</br></br>
+var app = builder.Build();
 
-// Configure the HTTP request pipeline.</br>
-if (!app.Environment.IsDevelopment())</br>
-{</br>
-    app.UseExceptionHandler("/Home/Error");</br>
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.</br>
-    app.UseHsts();</br>
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
 }</br></br>
 
-app.UseHttpsRedirection();</br>
-app.UseStaticFiles();</br></br>
+app.UseHttpsRedirection();
+app.UseStaticFiles();
 
-app.UseRouting();</br>
-app.UseAuthorization();</br></br>
+app.UseRouting();
+app.UseAuthorization();
 
-app.MapControllerRoute(</br>
-    name: "default",</br>
-    pattern: "{controller=Home}/{action=Index}/{id?}");</br></br>
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();</br>
-
+app.Run();
+```
 ### Program.cs file for Asp.Net Core 8 Web API
-</br>
-using Microsoft.OpenApi.Models;</br>
-using Authorization.UserAuthorization;</br>
-</br>
-var builder = WebApplication.CreateBuilder(args);</br></br>
 
-// Add services to the container.</br>
-builder.Services.AddControllers();</br>
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle</br>
-builder.Services.AddEndpointsApiExplorer();</br>
-builder.Services.AddSwaggerGen(opt =></br>
-{</br>
-    opt.SwaggerDoc("v1", new OpenApiInfo { Title = "MyAPI", Version = "v1" });</br>
+```csharp
+using Microsoft.OpenApi.Models;
+using Authorization.UserAuthorization;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(opt =>
+{
+    opt.SwaggerDoc("v1", new OpenApiInfo { Title = "MyAPI", Version = "v1" });
     opt.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme</br>
-    {</br>
-        In = ParameterLocation.Header,</br>
-        Description = "Please enter token",</br>
-        Name = "Authorization",</br>
-        Type = SecuritySchemeType.Http,</br>
-        BearerFormat = "JWT",</br>
-        Scheme = "bearer"</br>
+    {
+        In = ParameterLocation.Header,
+        Description = "Please enter token",
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        BearerFormat = "JWT",
+        Scheme = "bearer"
     });</br>
-    opt.AddSecurityRequirement(new OpenApiSecurityRequirement</br>
-    {</br>
-        {</br>
-            new OpenApiSecurityScheme</br>
-            {</br>
-                Reference = new OpenApiReference</br>
-                {</br>
-                    Type=ReferenceType.SecurityScheme,</br>
-                    Id="Bearer"</br>
-                }</br>
-            },</br>
-            new string[]{}</br>
-        }</br>
-    });</br>
-});</br>
+    opt.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type=ReferenceType.SecurityScheme,
+                    Id="Bearer"
+                }
+            },
+            new string[]{}
+        }
+    });
+});
+```
 </br>
 builder.Configuration.AddJsonFile("system.json", optional: false, reloadOnChange: true);</br>
 // To register policies and claims from appsettings.json</br>
