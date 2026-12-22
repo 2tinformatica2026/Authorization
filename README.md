@@ -129,33 +129,32 @@ builder.Services.AddSwaggerGen(opt =>
         }
     });
 });
-```
-</br>
-builder.Configuration.AddJsonFile("system.json", optional: false, reloadOnChange: true);</br>
-// To register policies and claims from appsettings.json</br>
-UserAuthorization.AddAuthorizationFromJson(builder);</br>
-// Or</br>
-// To register policies and claims from database</br>
-UserAuthorization.AddAuthorizationFromDatabase(builder);</br></br>
-</br>
-var app = builder.Build();</br>
-</br>
-// Configure the HTTP request pipeline.</br>
-if (app.Environment.IsDevelopment())</br>
-{</br>
-    app.UseSwagger();</br>
-    app.UseSwaggerUI();</br>
-}</br>
-</br>
-app.UseHttpsRedirection();</br>
-</br>
-app.UseAuthorization();</br>
-</br>
-app.MapControllers();</br>
-</br>
+
+builder.Configuration.AddJsonFile("system.json", optional: false, reloadOnChange: true);
+// To register policies and claims from appsettings.json
+UserAuthorization.AddAuthorizationFromJson(builder);
+// Or
+// To register policies and claims from database
+UserAuthorization.AddAuthorizationFromDatabase(builder);
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
 app.Run();
 
-</br>
+```
 
 ### appsettings.json
 </br>
