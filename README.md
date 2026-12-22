@@ -213,8 +213,9 @@ app.Run();
 ### UserAuthorization class
 
 The UserAuthorization class exposes three static methods:</br>
-
-
+- *public static void AddAuthorizationFromDatabase(WebApplicationBuilder builder)*</br>
+- *public static void AddAuthorizationFromJson(WebApplicationBuilder builder)*</br>
+- *public static async Task<bool> HasPolicy(IAuthorizationService Provider,ClaimsPrincipal claimsPrincipal,string policy)*</br>
 
 
 
