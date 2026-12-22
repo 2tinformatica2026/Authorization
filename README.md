@@ -216,7 +216,6 @@ The UserAuthorization class exposes three static methods:</br>
 - *public static void AddAuthorizationFromDatabase(WebApplicationBuilder builder)*</br>
 - *public static void AddAuthorizationFromJson(WebApplicationBuilder builder)*</br>
 - *public static async Task<bool> HasPolicy(IAuthorizationService Provider,ClaimsPrincipal claimsPrincipal,string policy)*
-</br>
 The first two methods simplify configuring and registering policy service with claims.</br>
 The last method checks whether the main claim contains the claims associated with the indicated policy. 
 
