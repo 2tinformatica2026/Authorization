@@ -130,7 +130,6 @@ builder.Services.AddSwaggerGen(opt =>
     });
 });
 
-builder.Configuration.AddJsonFile("system.json", optional: false, reloadOnChange: true);
 // To register policies and claims from appsettings.json
 UserAuthorization.AddAuthorizationFromJson(builder);
 // Or
