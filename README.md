@@ -220,5 +220,8 @@ The UserAuthorization class exposes three static methods:</br>
 The first two methods simplify configuring and registering policy service with claims.</br>
 The last method checks whether the main claim contains the claims associated with the indicated policy. 
 
+### Attributes classes
+
+
 
 
