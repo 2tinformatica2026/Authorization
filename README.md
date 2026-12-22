@@ -148,8 +148,70 @@ app.MapControllers();</br>
 </br>
 app.Run();
 
+</br>
 
-
+### appsettings.json
+</br>
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "policy": {
+    "Amministratore del sistema": [
+    
+      {
+        "ClaimType": "AmministratoreDelSistema",
+        "ClaimValue": 1
+      }
+    ],
+    "Direttore amministrativo": [
+      {
+        "ClaimType": "DirettoreAmministrativo",
+        "ClaimValue": 2
+      }
+    ],
+    "Responsabile degli acquisti": [
+      {
+        "ClaimType": "ResponsabileDegliAcquisti",
+        "ClaimValue": 3
+      }
+    ],
+    "Commerciale": [
+      {
+        "ClaimType": "Commerciale",
+        "ClaimValue": 4
+      }
+    ],
+    "Direttore commerciale": [
+      {
+        "ClaimType": "DirettoreCommerciale",
+        "ClaimValue": 5
+      }
+    ],
+    "Supervisore commesse": [
+      {
+        "ClaimType": "SupervisoreCommesse",
+        "ClaimValue": 6
+      }
+    ]
+  },
+  "BffSecurity": {
+    "AllowedIpAddresses": [
+    
+      "192.168.1.10",
+      "192.168.1.20",
+      "10.0.0.15",
+      "::1"
+    ]
+  },
+  "ConnectionStrings": {
+    "MainDb": "User ID=***;Password=****;Data Source=******;initial catalog=*****;Encrypt=false;"
+  }
+}
 
 
 
