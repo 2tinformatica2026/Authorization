@@ -210,3 +210,12 @@ app.Run();
   }
 }
 ```
+### UserAuthorization class
+
+The UserAuthorization class exposes three static methods:</br>
+
+
+
+
+
+
