@@ -9,8 +9,10 @@ We have added the script for creating and populating the three tables expected f
 </br>
 Alternatively, you can load the configuration from the appsettings.json configuration file by adding the following section:
 
-  "policy":
-  {
+```json
+
+"policy":
+ {
 
     "Office Administration":    
     [    
@@ -39,7 +41,9 @@ Alternatively, you can load the configuration from the appsettings.json configur
         "ClaimValue": "Suppliers"
       },
     ]
-  }
+}
+
+```
 </br>
 
 ### Program.cs file for Asp.Net Core 8 MVC projects
@@ -152,6 +156,8 @@ app.Run();
 
 ### appsettings.json
 </br>
+
+```json
 {
   "Logging": {
     "LogLevel": {
@@ -204,3 +210,4 @@ app.Run();
     "PolicyDb": "User ID=***;Password=****;Data Source=******;initial catalog=*****;Encrypt=false;"
   }
 }
+```
