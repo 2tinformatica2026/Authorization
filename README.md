@@ -222,6 +222,6 @@ The last method checks whether the main claim contains the claims associated wit
 
 ### Attributes classes
 
-
+We have developed two types of filters. The first to authorize claims the second to authorize IP origin of requests.</br>
 
 
