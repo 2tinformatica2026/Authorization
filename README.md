@@ -44,8 +44,6 @@ Alternatively, you can load the configuration from the appsettings.json configur
 }
 
 ```
-</br>
-
 ### Program.cs file for Asp.Net Core 8 MVC projects
 ```csharp
 using Microsoft.AspNetCore.Http.Features;
