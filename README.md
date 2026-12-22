@@ -160,43 +160,35 @@ app.Run();
     }
   },
   "AllowedHosts": "*",
-  "policy": {
-    "Amministratore del sistema": [
-    
+  "policy":
+  {
+
+    "Office Administration":    
+    [    
       {
-        "ClaimType": "AmministratoreDelSistema",
-        "ClaimValue": 1
+        "ClaimType": "Office Administration",
+        "ClaimValue": ""
       }
     ],
-    "Direttore amministrativo": [
+    "Customers Administration": [
       {
-        "ClaimType": "DirettoreAmministrativo",
-        "ClaimValue": 2
+        "ClaimType": "Office Administration",
+        "ClaimValue": ""
+      },      
+      {
+        "ClaimType": "Administrator",
+        "ClaimValue": "Customers"
       }
     ],
-    "Responsabile degli acquisti": [
+    "Suppliers Administration": [
       {
-        "ClaimType": "ResponsabileDegliAcquisti",
-        "ClaimValue": 3
-      }
-    ],
-    "Commerciale": [
+        "ClaimType": "Office Administration",
+        "ClaimValue": ""
+      },      
       {
-        "ClaimType": "Commerciale",
-        "ClaimValue": 4
-      }
-    ],
-    "Direttore commerciale": [
-      {
-        "ClaimType": "DirettoreCommerciale",
-        "ClaimValue": 5
-      }
-    ],
-    "Supervisore commesse": [
-      {
-        "ClaimType": "SupervisoreCommesse",
-        "ClaimValue": 6
-      }
+        "ClaimType": "Administrator",
+        "ClaimValue": "Suppliers"
+      },
     ]
   },
   "BffSecurity": {
@@ -212,10 +204,3 @@ app.Run();
     "PolicyDb": "User ID=***;Password=****;Data Source=******;initial catalog=*****;Encrypt=false;"
   }
 }
-
-
-
-
-
-
-
