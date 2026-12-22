@@ -209,7 +209,7 @@ app.Run();
     ]
   },
   "ConnectionStrings": {
-    "MainDb": "User ID=***;Password=****;Data Source=******;initial catalog=*****;Encrypt=false;"
+    "PolicyDb": "User ID=***;Password=****;Data Source=******;initial catalog=*****;Encrypt=false;"
   }
 }
 
