@@ -231,13 +231,29 @@ It allows you to easily apply authorization characteristics at the level of sing
 ```csharp
         [HttpGet]
         [AuthorizeClaims(AuthorizeClaimsAttribute.ComparisonType.Or,
-                         RegisteredClaims.Keys.commercial,
-                         RegisteredClaims.Keys.DirettoreCommerciale,
-                         RegisteredClaims.Keys.SupervisoreCommesse)]
+                         RegisteredClaims.Keys.Office_Administration,
+                         RegisteredClaims.Keys.Customers_Administrator,
+                         RegisteredClaims.Keys.Suppliers_Administrator)]
         public IActionResult Offers()
         {
             return View(new NavigazioneOfferte() { Anno = DateTime.Now.Year });
         }
+// or
+
+        [HttpGet]
+        [AuthorizeClaims(ComparisonType.And, 
+                         "Office Administration", "",
+                         "Administrator", "Customers",
+                         "Administrator", "Suppliers")]
+        public IActionResult Offers()
+        {
+            return View(new NavigazioneOfferte() { Anno = DateTime.Now.Year });
+        }
+
+
+
+
+        
 ```
 
 
