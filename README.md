@@ -210,6 +210,8 @@ app.Run();
   }
 }
 ```
+## Folder Authorization - namespace UserAuthorization
+
 ### UserAuthorization class
 
 The UserAuthorization class exposes three static methods:</br>
@@ -224,10 +226,19 @@ The last method checks whether the main claim contains the claims associated wit
 
 We have developed two types of filters. The first to authorize claims the second to authorize IP origin of requests.</br>
 #### <ins>AuthorizeClaimAttribute</ins>
+It allows you to easily apply authorization characteristics at the level of single or multiple claims to controllers' actions:
 
-
-
-
+```csharp
+        [HttpGet]
+        [AuthorizeClaims(AuthorizeClaimsAttribute.ComparisonType.Or,
+                         RegisteredClaims.Keys.commercial,
+                         RegisteredClaims.Keys.DirettoreCommerciale,
+                         RegisteredClaims.Keys.SupervisoreCommesse)]
+        public IActionResult Offers()
+        {
+            return View(new NavigazioneOfferte() { Anno = DateTime.Now.Year });
+        }
+```
 
 
 
