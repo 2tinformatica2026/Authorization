@@ -241,7 +241,7 @@ It allows you to easily apply authorization characteristics at the level of sing
 // or
 
         [HttpGet]
-        [AuthorizeClaims(ComparisonType.And, 
+        [AuthorizeClaims(ComparisonType.Or, 
                          "Office Administration", "",
                          "Administrator", "Customers",
                          "Administrator", "Suppliers")]
