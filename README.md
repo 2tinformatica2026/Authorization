@@ -250,9 +250,14 @@ It allows you to easily apply authorization characteristics at the level of sing
             return View(new NavigazioneOfferte() { Anno = DateTime.Now.Year });
         }
 
+// or for uniformity of behaviour
 
-
-
+        [HttpGet]
+        [AuthorizeClaims("Office Administration", "")]
+        public IActionResult Offers()
+        {
+            return View(new NavigazioneOfferte() { Anno = DateTime.Now.Year });
+        }
         
 ```
 
