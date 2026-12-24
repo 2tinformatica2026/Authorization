@@ -298,3 +298,7 @@ namespace Authorization.Configuration
 }
 
 ```
+
+<img width="200" height="32" alt="IP-Whitelisting" src="https://github.com/user-attachments/assets/204e004d-9c27-40eb-9af0-d5170d3eff8a" />
+
+
