@@ -260,7 +260,7 @@ It allows you to easily apply authorization characteristics at the level of sing
         }
         
 ```
-To make the filter configuration on claims more comfortable, we implemented the RegisteredClaims class. 
+To make the filter configuration on claims more comfortable, we implemented the <strong>AuthorizeClaimsAttribute</strong> class. 
 
 ```csharp
 ﻿using Microsoft.AspNetCore.Authorization;
