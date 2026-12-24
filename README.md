@@ -260,6 +260,6 @@ It allows you to easily apply authorization characteristics at the level of sing
         }
         
 ```
-
+To make the filter configuration on claims more comfortable, we implemented the RegisteredClaims class. 
 
 
