@@ -303,7 +303,7 @@ namespace Authorization.Configuration
 </br>
 The IP White List is an additional authorization mechanism that is particularly useful in BFF (back-end to front-end) calls and should not be confused with CORS (Cross Origins Resource Sharing), which is a browser feature and not a real protection from calls from unauthorized origins.</br>
 Overall, three classes participate in its implementation:</br>
-- BffSecurityOptions for loading WhiteList from json configuration file and logging between services;</br>
-- BffIpAuthorizationFilter that checks for the inclusion of the request's IP address with the WhiteList;</br>
-- BffIpFilterAttribute which represents the attribute of the service affected by the verification.</br>
+- <strong>BffSecurityOptions</strong> for loading WhiteList from json configuration file and logging between services;</br>
+- <strong>BffIpAuthorizationFilter</strong> that checks for the inclusion of the request's IP address with the WhiteList;</br>
+- <strong>BffIpFilterAttribute</strong> which represents the attribute of the service affected by the verification.</br>
 
