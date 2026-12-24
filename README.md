@@ -325,6 +325,18 @@ Overall, three classes participate in its implementation:</br></br>
 
 
 ```
+```csharp
 
+[BffIpFilter()] // Only calls from one of the whitelist's IP addresses will be accepted
+public ActionResult ProductsList(int year, int category)
+{
+ // do something
+}
 
+[BffIpFilter("192.168.1.10","10.0.0.15")] // only calls from the two IP addresses indicated and belonging to the whitelist will be accepted
+public ActionResult ProductsList(int year, int category)
+{
+ // do something
+}
 
+```
