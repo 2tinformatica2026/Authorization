@@ -297,6 +297,4 @@ namespace Authorization.Configuration
     }
 }
 
-﻿```
- 
-
+```
