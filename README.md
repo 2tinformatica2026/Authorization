@@ -263,6 +263,7 @@ It allows you to easily apply authorization characteristics at the level of sing
 To make the filter configuration on claims more comfortable, we implemented the <strong>RegisteredClaims</strong> class. 
 
 ```csharp
+
 using System.Security.Claims;
 
 namespace Authorization.Configuration
@@ -295,5 +296,7 @@ namespace Authorization.Configuration
         }
     }
 }
+
 ﻿```
+ 
 
