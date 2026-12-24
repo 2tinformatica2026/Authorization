@@ -323,8 +323,22 @@ Overall, three classes participate in its implementation:</br></br>
 
 }
 
+```
+### Program.cs ###
+```csharp
+using Microsoft.OpenApi.Models;
+using Authorization.UserAuthorization;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
+<strong>BffSecurityOptions.ConfigureServices(builder);</strong>
+
+//.........
 
 ```
+### Usage example ###
 ```csharp
 
 [BffIpFilter()] // Only calls from one of the whitelist's IP addresses will be accepted
