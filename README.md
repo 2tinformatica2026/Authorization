@@ -302,8 +302,29 @@ namespace Authorization.Configuration
 <img width="200" height="32" alt="IP-Whitelisting" src="https://github.com/user-attachments/assets/204e004d-9c27-40eb-9af0-d5170d3eff8a" />
 </br>
 The IP White List is an additional authorization mechanism that is particularly useful in BFF (back-end to front-end) calls and should not be confused with CORS (Cross Origins Resource Sharing), which is a browser feature and not a real protection from calls from unauthorized origins.</br>
-Overall, three classes participate in its implementation:</br>
-- <strong>BffSecurityOptions</strong> for loading WhiteList from json configuration file and logging between services;</br>
-- <strong>BffIpAuthorizationFilter</strong> that checks for the inclusion of the request's IP address with the WhiteList;</br>
+Overall, three classes participate in its implementation:</br></br>
+- <strong>BffSecurityOptions</strong> for loading WhiteList from json configuration file and logging between services;</br></br>
+- <strong>BffIpAuthorizationFilter</strong> that checks for the inclusion of the request's IP address with the WhiteList;</br></br>
 - <strong>BffIpFilterAttribute</strong> which represents the attribute of the service affected by the verification.</br>
+
+### appsettings.json ###
+```json
+
+{
+
+  "BffSecurity": {
+    "AllowedIpAddresses": [
+      "192.168.1.10",
+      "192.168.1.20",
+      "10.0.0.15",
+      "::1"
+    ]
+  }
+
+}
+
+
+```
+
+
 
