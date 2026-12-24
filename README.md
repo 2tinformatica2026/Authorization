@@ -111,7 +111,7 @@ builder.Services.AddSwaggerGen(opt =>
         Type = SecuritySchemeType.Http,
         BearerFormat = "JWT",
         Scheme = "bearer"
-    });</br>
+    });
     opt.AddSecurityRequirement(new OpenApiSecurityRequirement
     {
         {
