@@ -300,5 +300,7 @@ namespace Authorization.Configuration
 ```
 
 <img width="200" height="32" alt="IP-Whitelisting" src="https://github.com/user-attachments/assets/204e004d-9c27-40eb-9af0-d5170d3eff8a" />
+</br>
+The IP White List is an additional authorization mechanism that is particularly useful in BFF (back-end for front-end) type calls.
 
 
