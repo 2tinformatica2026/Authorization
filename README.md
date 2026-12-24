@@ -333,7 +333,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllers();
-<strong>BffSecurityOptions.ConfigureServices(builder);</strong>
+
+// registration
+BffSecurityOptions.ConfigureServices(builder);
 
 //.........
 
