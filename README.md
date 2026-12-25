@@ -362,9 +362,33 @@ As already mentioned, CORS does not represent an adequate authorization mechanis
 The specification for CORS is included as part of the Fetch Living Standard of the WHATWG. This specification describes how CORS is currently implemented in browsers.</br>
 In this project we decided to include a class for configuring CORS to conclude this brief overview on the authorization topic. </br>
 
+### appsettings.json ###
+```json
+
+{
+
+  "AllowedOrigins": {
+    "Customers": {
+      "WithOrigins": [ "https://www.externalHost.com" ],
+      "WithMethods": [ "GET", "POST", "PUT" ],
+      "WithHeaders": [ "Content-Type", "Authorization" ]
+    },
+    "Suppliers": {
+      "WithOrigins": [
+        "https://localhost:7022",
+        "https://localhost:7025"
+      ],
+      "WithMethods": [],
+      "WithHeaders": []
+    }
+  }
+
+}
+
+```
+
 ### Program.cs ###
 ```csharp
-using Microsoft.OpenApi.Models;
 using Authorization.Cors;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -385,6 +409,18 @@ Cors.UseCors(app);
 
 ```
 
+### Usage example ###
+```csharp
 
+ [EnableCors("Customers")]
+ [HttpGet]
+ [Route("Home/Hallo")]
+ public ActionResult Hallo()
+ {
+     return Ok("Hallo");
+ }
+
+
+```
 
 
