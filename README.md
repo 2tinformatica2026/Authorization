@@ -356,3 +356,7 @@ public ActionResult ProductsList(int year, int category)
 }
 
 ```
+<img width="439" height="34" alt="cors" src="https://github.com/user-attachments/assets/2fe8cf11-23f2-493c-b0d7-288d10cd7390" />
+
+
+
