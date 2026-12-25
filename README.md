@@ -301,7 +301,7 @@ namespace Authorization.Configuration
 
 <img width="200" height="32" alt="IP-Whitelisting" src="https://github.com/user-attachments/assets/204e004d-9c27-40eb-9af0-d5170d3eff8a" />
 </br>
-The IP White List is an additional authorization mechanism that is particularly useful in BFF (back-end to front-end) calls and should not be confused with CORS (Cross Origins Resource Sharing), which is a browser feature and not a real protection from calls from unauthorized origins.</br>
+The IP White List is an additional authorization mechanism that is particularly useful in BFF (back-end to front-end) calls and should not be confused with CORS (Cross Origin Resource Sharing), which is a browser feature and not a real protection from calls from unauthorized origins.</br>
 Overall, three classes participate in its implementation:</br></br>
 - <strong>BffSecurityOptions</strong> for loading WhiteList from json configuration file and logging between services;</br></br>
 - <strong>BffIpAuthorizationFilter</strong> that checks for the inclusion of the request's IP address with the WhiteList;</br></br>
@@ -356,7 +356,11 @@ public ActionResult ProductsList(int year, int category)
 }
 
 ```
-<img width="439" height="34" alt="cors" src="https://github.com/user-attachments/assets/2fe8cf11-23f2-493c-b0d7-288d10cd7390" />
+<img width="439" height="34" alt="cors" src="https://github.com/user-attachments/assets/2fe8cf11-23f2-493c-b0d7-288d10cd7390" /></br>
+
+As already mentioned, CORS does not represent an adequate authorization mechanism since its implementation is carried out by browsers which, among other things, do not block the call to an origin other than the one that generated the page but at most prevent the recovery of any response by JavaScript.</br>
+The specification for CORS is included as part of the Fetch Living Standard of the WHATWG. This specification describes how CORS is currently implemented in browsers.</br>
+
 
 
 
