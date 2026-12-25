@@ -1,4 +1,20 @@
 using Microsoft.AspNetCore.Cors.Infrastructure;
+//json configurazion example
+//  "AllowedOrigins": {
+//    "Customers": {
+//      "WithOrigins": [ "https://localhost:7020" ],
+//      "WithMethods": [ "GET", "POST", "PUT" ],
+//      "WithHeaders": [ "Content-Type", "Authorization" ]
+//    },
+//    "Suppliers": {
+//      "WithOrigins": [
+//        "https://localhost:7022",
+//        "https://localhost:7025"
+//      ],
+//      "WithMethods": [],
+//      "WithHeaders": []
+//    }
+//  }
 namespace Authorization.Cors
 {
     public class CORS
