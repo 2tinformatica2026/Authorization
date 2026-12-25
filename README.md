@@ -358,8 +358,10 @@ public ActionResult ProductsList(int year, int category)
 ```
 <img width="439" height="34" alt="cors" src="https://github.com/user-attachments/assets/2fe8cf11-23f2-493c-b0d7-288d10cd7390" /></br>
 
-As already mentioned, CORS does not represent an adequate authorization mechanism since its implementation is carried out by browsers which, among other things, do not block the call to an origin other than the one that generated the page but at most prevent the recovery of any response by JavaScript.</br>
+As already mentioned, CORS does not represent an adequate authorization mechanism since its implementation is carried out by the browsers which, among other things, do not block the calls to an origin different than the one that generated the page but at most it prevent the response recovery by JavaScript.</br>
 The specification for CORS is included as part of the Fetch Living Standard of the WHATWG. This specification describes how CORS is currently implemented in browsers.</br>
+In this project we decided to include a class for configuring CORS to conclude this brief overview on the authorization topic. </br>
+
 
 
 
